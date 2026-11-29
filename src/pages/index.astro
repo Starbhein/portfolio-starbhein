@@ -20,3 +20,9 @@ const projects = (await getCollection('projects'))
   <Profile />
   <Contact slot="footer" />
 </BaseLayout>
+
+<script>
+  const start = () => void import('../scripts/particles').then(({ startParticles }) => startParticles());
+  if ('requestIdleCallback' in window) window.requestIdleCallback(start);
+  else setTimeout(start, 0);
+</script>

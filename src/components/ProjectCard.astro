@@ -14,7 +14,7 @@ const { project, number } = Astro.props;
   {project.featured && <span class="mono">Caso destacado</span>}
   <div class="project-head">
     <div class="visual" aria-hidden="true">
-      <canvas data-ring={project.mode}></canvas>
+      <canvas data-ring={project.mode} aria-hidden="true"></canvas>
       <span class="num mono">{String(number).padStart(2, '0')}</span>
     </div>
     <div>
