@@ -6,3 +6,5 @@ dist/
 design/*/.screenshots/
 odd/
 design/
+!public/CV_Angel_Primo.pdf
+cv_*.html
