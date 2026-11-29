@@ -4,3 +4,5 @@ dist/
 .env*
 *.pdf
 design/*/.screenshots/
+odd/
+design/
