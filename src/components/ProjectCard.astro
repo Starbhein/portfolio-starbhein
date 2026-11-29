@@ -34,8 +34,8 @@ const { project, number } = Astro.props;
       <ProjectStack stack={project.stack} />
       {project.capture && <figure class="media"><figcaption class="mono">Captura · próximamente</figcaption></figure>}
       {project.repo ? (
-        <a class="open mono" href={`https://github.com/Starbhein/${project.repo}`} aria-label={`Ver ${project.title} en GitHub`}>
-          Ver en GitHub <span aria-hidden="true">↗</span>
+        <a class="open mono" href={`https://github.com/Starbhein/${project.repo}`}>
+          Ver en GitHub<span class="sr-only">: {project.title}</span> <span aria-hidden="true">↗</span>
         </a>
       ) : (
         <span class="mono private">{project.privateNote ?? 'Sin repositorio público'}</span>
