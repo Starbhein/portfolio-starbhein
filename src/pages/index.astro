@@ -1,0 +1,22 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Manifesto from '../components/Manifesto.astro';
+import SectorRail from '../components/SectorRail.astro';
+import Projects from '../components/Projects.astro';
+import Profile from '../components/Profile.astro';
+import Contact from '../components/Contact.astro';
+
+const projects = (await getCollection('projects'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map(({ data }) => data);
+---
+<BaseLayout>
+  <Hero />
+  <Manifesto />
+  <SectorRail {projects} />
+  <Projects {projects} />
+  <Profile />
+  <Contact slot="footer" />
+</BaseLayout>

@@ -1,0 +1,32 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { sectorIds, sectors } from '../data/sectors';
+
+interface Props {
+  projects: CollectionEntry<'projects'>['data'][];
+}
+
+const { projects } = Astro.props;
+---
+<aside class="rail" aria-labelledby="rail-title">
+  <h2 id="rail-title" class="mono">Filtrar por sector</h2>
+  {sectorIds.map((id) => {
+    const { name, sub } = sectors[id];
+    const count = id === 'todos'
+      ? projects.length
+      : projects.filter((project) => project.sectors.includes(id)).length;
+    return (
+      <button type="button" data-sector={id} aria-pressed={id === 'todos' ? 'true' : 'false'} aria-controls="list" disabled>
+        <span class="name">{name}</span>
+        <span class="count">{String(count).padStart(2, '0')}</span>
+        <span class="sub">{sub}</span>
+      </button>
+    );
+  })}
+  <a class="jump" href="#proyectos">
+    <span id="jump-label">Ver {projects.length} proyectos</span><span aria-hidden="true">↓</span>
+  </a>
+</aside>
+<script>
+  import '../scripts/filter';
+</script>

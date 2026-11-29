@@ -1,0 +1,9 @@
+---
+interface Props {
+  stack: string;
+}
+const { stack } = Astro.props;
+---
+<dl class="stack">
+  <div><dt class="mono">Stack</dt><dd>{stack}</dd></div>
+</dl>

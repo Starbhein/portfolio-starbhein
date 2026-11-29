@@ -1,0 +1,26 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ProjectCard from './ProjectCard.astro';
+
+interface Props {
+  projects: CollectionEntry<'projects'>['data'][];
+}
+const { projects } = Astro.props;
+---
+<section id="proyectos" aria-labelledby="projects-title">
+  <div class="projects-head">
+    <div>
+      <span class="mono">02 — Proyectos</span>
+      <h2 id="projects-title">Lo que construí</h2>
+    </div>
+    <p class="status" id="status" role="status" aria-atomic="true">
+      <b id="visible-count">{projects.length}</b><span id="status-label"> de {projects.length} proyectos · Todos</span>
+    </p>
+  </div>
+  <div id="list">
+    {projects.map((project, index) => <ProjectCard {project} number={index + 1} />)}
+    <p class="empty" id="empty-projects" hidden>
+      Todavía no hay proyectos en este sector. <button type="button" id="reset-sector">Ver todos</button>
+    </p>
+  </div>
+</section>

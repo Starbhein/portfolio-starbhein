@@ -1,0 +1,15 @@
+---
+import { sectors } from '../data/sectors';
+---
+<section class="hero" aria-labelledby="hero-title">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <p class="mono hero-hint">Mueve el cursor · elige un sector →</p>
+  <div class="hero-copy">
+    <span class="mono">Ángel Primo / Starbhein</span>
+    <h1 id="hero-title">STARBHEIN</h1>
+    <p id="hero-lede" aria-live="polite">{sectors.todos.lede}</p>
+    <a id="hero-go" class="hero-go" href="#proyectos" hidden>
+      <span id="hero-go-label"></span><span aria-hidden="true">↓</span>
+    </a>
+  </div>
+</section>

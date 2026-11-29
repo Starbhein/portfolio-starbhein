@@ -1,0 +1,51 @@
+---
+import ProjectStack from './ProjectStack.astro';
+
+interface Props {
+  description: string;
+  stack: string;
+}
+const { description, stack } = Astro.props;
+
+const measurements = [
+  ['Concurrencia de reservas', 'Se lanzan N solicitudes simultáneas por el mismo asiento y se verifica que no haya doble venta.'],
+  ['Latencia de la API', 'Se mide el p95 del endpoint de reserva bajo una carga definida.'],
+  ['Check-in', 'Se mide el p95 desde el escaneo hasta la confirmación auditada.'],
+  ['Throughput', 'Se cuentan las reservas confirmadas por segundo con carga sostenida.'],
+];
+const facts = [
+  ['300+', 'commits · mayor contribuidor'],
+  ['14', 'migraciones Goose'],
+  ['120+', 'suites de tests automatizadas'],
+  ['18', 'integrantes del equipo'],
+];
+---
+<div class="featured-body">
+  <figure class="media demo">
+    <video muted loop playsinline preload="none" hidden></video>
+    <figcaption class="mono">Video de demo · próximamente</figcaption>
+  </figure>
+  <div class="case-copy">
+    <p>{description}</p>
+    <p><strong>Product Owner (sprints 1–5)</strong> y líder full-stack y de base de datos.</p>
+    <ProjectStack {stack} />
+    <ul>
+      <li>Diseñé el esquema de PostgreSQL: cupos, integridad de asientos, prevención de cruces de horarios, revisión encadenada de solicitudes, check-in auditado y controles de concurrencia.</li>
+      <li>Seguridad: JWT, sesiones con cookies HttpOnly, protección CSRF, límites de solicitudes para recuperar contraseñas, bcrypt y administración por roles con auditoría.</li>
+      <li>Arquitectura hexagonal verificada con ArchUnit; pruebas con JUnit y PostgreSQL embebido, Vitest y pytest.</li>
+      <li>CI/CD a un VPS de staging con GitHub Actions; reportes de sprint automatizados con Python y la API de GitHub.</li>
+    </ul>
+  </div>
+</div>
+<section class="metrics" aria-labelledby="metrics-title">
+  <h4 id="metrics-title">Rendimiento alcanzado</h4>
+  <p>Las pruebas de carga están pendientes. Abajo se indica cómo voy a medir cada parte.</p>
+  <ul class="measurements">
+    {measurements.map(([name, method]) => (
+      <li><strong>{name}</strong><span class="mono pending">Por medir</span><small>{method}</small></li>
+    ))}
+  </ul>
+  <ul class="facts" aria-label="Datos del proyecto">
+    {facts.map(([value, label]) => <li><strong>{value}</strong> {label}</li>)}
+  </ul>
+</section>

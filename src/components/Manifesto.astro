@@ -1,0 +1,18 @@
+---
+const traces = [
+  ['Latencia', 'Medir'],
+  ['Concurrencia', 'Escalar'],
+  ['Superficie de ataque', 'Reducir'],
+  ['Dominio del negocio', 'Entender'],
+];
+---
+<section id="manifiesto" class="manifesto" aria-labelledby="manifesto-title">
+  <span class="mono">01 — Bajo la superficie</span>
+  <h2 id="manifesto-title">El rendimiento <span class="ghost">deja huellas.</span></h2>
+  <div class="cols">
+    <p>La degradación rara vez ocurre de golpe; empieza con una cola que crece, un percentil que se separa o una consulta sin índice. Mi enfoque parte de entender qué ocurre bajo el capó para diseñar arquitecturas limpias, seguras y capaces de sostener la carga sin comprometer la lógica del negocio.</p>
+    <ul class="traces mono">
+      {traces.map(([topic, verb]) => <li><span>{topic}</span><span>{verb}</span></li>)}
+    </ul>
+  </div>
+</section>
