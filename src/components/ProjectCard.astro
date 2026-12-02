@@ -1,17 +1,20 @@
 ---
-import type { CollectionEntry } from 'astro:content';
 import { sectors } from '../data/sectors';
+import type { Project } from '../i18n/projects';
+import { ui, type Lang } from '../i18n/ui';
 import EventHubCase from './EventHubCase.astro';
 import ProjectStack from './ProjectStack.astro';
 
 interface Props {
-  project: CollectionEntry<'projects'>['data'];
+  lang: Lang;
+  project: Project;
   number: number;
 }
-const { project, number } = Astro.props;
+const { lang, project, number } = Astro.props;
+const t = ui[lang].projects;
 ---
 <article class:list={['project', { featured: project.featured }]} data-sectors={project.sectors.join(' ')}>
-  {project.featured && <span class="mono">Caso destacado</span>}
+  {project.featured && <span class="mono">{t.featured}</span>}
   <div class="project-head">
     <div class="visual" aria-hidden="true">
       <canvas data-ring={project.mode} aria-hidden="true"></canvas>
@@ -19,26 +22,26 @@ const { project, number } = Astro.props;
     </div>
     <div>
       <h3>{project.title}</h3>
-      <p class="kicker">{project.period ?? 'Período por confirmar'}</p>
+      <p class="kicker">{project.period ?? t.periodPending}</p>
     </div>
   </div>
   <div class="tags">
-    {project.sectors.map((id) => <span class="tag">{sectors[id].name}</span>)}
+    {project.sectors.map((id) => <span class="tag">{sectors[id][lang].name}</span>)}
   </div>
   {project.featured ? (
-    <EventHubCase description={project.description} stack={project.stack} />
+    <EventHubCase {lang} description={project.description} stack={project.stack} />
   ) : (
     <>
       <p class="desc">{project.description}</p>
       {project.metric && <p class="desc highlight">{project.metric}</p>}
       <ProjectStack stack={project.stack} />
-      {project.capture && <figure class="media"><figcaption class="mono">Captura · próximamente</figcaption></figure>}
+      {project.capture && <figure class="media"><figcaption class="mono">{t.capturePending}</figcaption></figure>}
       {project.repo ? (
         <a class="open mono" href={`https://github.com/Starbhein/${project.repo}`}>
-          Ver en GitHub<span class="sr-only">: {project.title}</span> <span aria-hidden="true">↗</span>
+          {t.github}<span class="sr-only">: {project.title}</span> <span aria-hidden="true">↗</span>
         </a>
       ) : (
-        <span class="mono private">{project.privateNote ?? 'Sin repositorio público'}</span>
+        <span class="mono private">{project.privateNote ?? t.noRepo}</span>
       )}
     </>
   )}

@@ -1,6 +1,5 @@
-import { sectorIds, sectors } from '../data/sectors';
-
-type SectorId = (typeof sectorIds)[number];
+import { sectorIds, sectors, type SectorId } from '../data/sectors';
+import { langOf, ui } from '../i18n/ui';
 
 function setupFilter() {
   const projects = Array.from(document.querySelectorAll<HTMLElement>('#list article[data-sectors]'));
@@ -19,6 +18,8 @@ function setupFilter() {
     const button = document.querySelector<HTMLButtonElement>(`.rail button[data-sector="${id}"]`);
     return button ? [[id, button] as const] : [];
   }));
+  const lang = langOf();
+  const t = ui[lang];
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let pendingSwap: number | undefined;
 
@@ -38,7 +39,8 @@ function setupFilter() {
   }
 
   function select(id: SectorId) {
-    const { name, word, lede: text } = sectors[id];
+    const { word } = sectors[id];
+    const { name, lede: text } = sectors[id][lang];
     let count = 0;
     for (const project of projects) {
       const visible = id === 'todos' || project.dataset.sectors?.split(' ').includes(id);
@@ -49,9 +51,9 @@ function setupFilter() {
 
     empty!.hidden = count > 0;
     visibleCount!.textContent = String(count);
-    statusLabel!.textContent = ` de ${projects.length} proyectos · ${name}`;
-    jumpLabel!.textContent = `Ver ${count} ${count === 1 ? 'proyecto' : 'proyectos'}`;
-    goLabel!.textContent = `Ver ${count === 1 ? 'el proyecto' : `los ${count} proyectos`} de ${name.toLowerCase()}`;
+    statusLabel!.textContent = t.projects.status(projects.length, name);
+    jumpLabel!.textContent = t.rail.jump(count);
+    goLabel!.textContent = t.projects.go(count, name);
     go!.hidden = id === 'todos';
     swapLede(lede!, text);
 

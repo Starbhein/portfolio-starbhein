@@ -11,4 +11,7 @@ metric: null
 capture: false
 mode: "flow"
 description: "Sistema de gestión de eventos escolares y venta de entradas."
+en:
+  period: "Sep 2026–Nov 2026 · ESCOM–IPN"
+  description: "School event management and ticketing system."
 ---

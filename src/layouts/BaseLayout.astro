@@ -1,21 +1,52 @@
 ---
 import '../styles/global.css';
 import Header from '../components/Header.astro';
+import { homePath, languages, ui, type Lang } from '../i18n/ui';
 
-const description = 'Ángel Primo (Starbhein): estudiante de Ingeniería en Sistemas Computacionales, especializado en backend y sistemas de alto rendimiento.';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { meta } = ui[lang];
+const url = (code: Lang) => new URL(homePath[code], Astro.site).href;
 ---
 <!doctype html>
-<html lang="es">
+<html {lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      // First visit to the Spanish root: send non-Spanish browsers to /en/ once.
+      // An explicit choice from the language switch is stored and always wins.
+      (function () {
+        try {
+          var path = location.pathname;
+          if (path !== '/' && path !== '/index.html') return;
+          if (navigator.webdriver || /bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)) return;
+          var saved = localStorage.getItem('lang');
+          var lang = saved;
+          if (!lang) {
+            var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+            lang = 'en';
+            for (var i = 0; i < prefs.length; i++) {
+              var code = String(prefs[i]).toLowerCase().slice(0, 2);
+              if (code === 'es' || code === 'en') { lang = code; break; }
+            }
+          }
+          if (lang === 'en') location.replace('/en/' + location.search + location.hash);
+        } catch (e) {}
+      })();
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="description" content={description} />
-    <title>Starbhein — Ángel Primo</title>
+    <meta name="description" content={meta.description} />
+    <link rel="canonical" href={url(lang)} />
+    {languages.map((code) => <link rel="alternate" hreflang={code} href={url(code)} />)}
+    <link rel="alternate" hreflang="x-default" href={url('es')} />
+    <title>{meta.title}</title>
   </head>
   <body>
-    <a class="skip" href="#contenido">Saltar al contenido</a>
-    <Header />
+    <a class="skip" href="#contenido">{meta.skip}</a>
+    <Header {lang} />
     <main id="contenido" tabindex="-1">
       <slot />
     </main>

@@ -18,6 +18,15 @@ const projects = defineCollection({
     capture: z.boolean(),
     mode: z.enum(['flow', 'bell', 'gate', 'grid']),
     description: z.string(),
+    // English overrides; fields left out reuse the Spanish value.
+    en: z.object({
+      title: z.string().optional(),
+      period: z.string().nullable().optional(),
+      stack: z.string().optional(),
+      privateNote: z.string().nullable().optional(),
+      metric: z.string().nullable().optional(),
+      description: z.string(),
+    }),
   }),
 });
 

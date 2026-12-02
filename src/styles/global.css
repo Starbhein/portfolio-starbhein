@@ -21,7 +21,12 @@
   header.top{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
     padding:18px 32px;border-bottom:1px solid var(--line);background:rgba(19,19,19,.86);backdrop-filter:blur(8px)}
   .tag-center{text-align:center;line-height:1.6}
-  header.top nav{justify-self:end;display:flex;gap:28px}
+  header.top .top-end{justify-self:end;display:flex;align-items:center;gap:28px}
+  header.top nav{display:flex;gap:28px}
+  .lang-switch{display:flex;margin:0;padding:0 0 0 20px;list-style:none;border-left:1px solid var(--line-2)}
+  .lang-switch li+li::before{content:"/";padding:0 6px;font-family:var(--mono);font-size:11px;color:var(--line-2)}
+  .lang-switch a{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-decoration:none;color:var(--muted)}
+  .lang-switch a:hover,.lang-switch a[aria-current]{color:var(--ink)}
   header.top nav a{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--muted)}
   header.top nav a:hover{color:var(--ink)}
 
@@ -139,7 +144,8 @@
   }
   @media (max-width:640px){
     header.top{padding:12px 20px}
-    header.top nav{gap:12px}
+    header.top nav,header.top .top-end{gap:12px}
+    .lang-switch{padding-left:12px}
     .hero-copy,.hero-hint{left:20px}
     .hero-copy{right:20px}
     .hero-copy h1{font-size:clamp(44px,12vw,70px)}
