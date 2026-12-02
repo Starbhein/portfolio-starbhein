@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from './Hero.astro';
+import Manifesto from './Manifesto.astro';
+import SectorRail from './SectorRail.astro';
+import Projects from './Projects.astro';
+import Profile from './Profile.astro';
+import Contact from './Contact.astro';
+import { getProjects } from '../i18n/projects';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const projects = await getProjects(lang);
+---
+<BaseLayout {lang}>
+  <Hero {lang} />
+  <Manifesto {lang} />
+  <SectorRail {lang} {projects} />
+  <Projects {lang} {projects} />
+  <Profile {lang} />
+  <Contact {lang} slot="footer" />
+</BaseLayout>
+
+<script>
+  const start = () => void import('../scripts/particles').then(({ startParticles }) => startParticles());
+  if ('requestIdleCallback' in window) window.requestIdleCallback(start);
+  else setTimeout(start, 0);
+</script>

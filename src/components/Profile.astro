@@ -1,21 +1,21 @@
 ---
-const tools = [
-  ['Lenguajes', 'Java · Go · C · Python · SQL'],
-  ['Backend', 'Spring Boot · Spring Security · JPA/Hibernate · REST · NestJS · Jakarta EE · microservicios · arquitectura hexagonal'],
-  ['Datos', 'PostgreSQL · MySQL · Redis · Goose'],
-  ['Infra', 'Docker · GitHub Actions · Linux · VPS'],
-];
+import { ui, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { profile } = ui[Astro.props.lang];
 ---
 <section class="profile" aria-labelledby="stack-title">
-  <span class="mono">03 — Herramientas</span>
+  <span class="mono">{profile.toolsEyebrow}</span>
   <h2 id="stack-title">Stack</h2>
   <dl class="stack">
-    {tools.map(([category, stack]) => <div><dt class="mono">{category}</dt><dd>{stack}</dd></div>)}
+    {profile.tools.map(([category, stack]) => <div><dt class="mono">{category}</dt><dd>{stack}</dd></div>)}
   </dl>
 </section>
 <section class="profile" aria-labelledby="work-title">
-  <span class="mono">04 — Prácticas</span>
-  <h2 id="work-title">Cómo trabajo</h2>
+  <span class="mono">{profile.workEyebrow}</span>
+  <h2 id="work-title">{profile.workTitle}</h2>
   <p>TDD · XP · SDD · ODD</p>
-  <p>Desarrollo con agentes: Claude Code · Gentle Shell · Pi Agent</p>
+  <p>{profile.agents}</p>
 </section>

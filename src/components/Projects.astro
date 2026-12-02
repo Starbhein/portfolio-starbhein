@@ -1,26 +1,30 @@
 ---
-import type { CollectionEntry } from 'astro:content';
+import type { Project } from '../i18n/projects';
+import { ui, type Lang } from '../i18n/ui';
+import { sectors } from '../data/sectors';
 import ProjectCard from './ProjectCard.astro';
 
 interface Props {
-  projects: CollectionEntry<'projects'>['data'][];
+  lang: Lang;
+  projects: Project[];
 }
-const { projects } = Astro.props;
+const { lang, projects } = Astro.props;
+const t = ui[lang].projects;
 ---
 <section id="proyectos" aria-labelledby="projects-title">
   <div class="projects-head">
     <div>
-      <span class="mono">02 — Proyectos</span>
-      <h2 id="projects-title">Lo que construí</h2>
+      <span class="mono">{t.eyebrow}</span>
+      <h2 id="projects-title">{t.title}</h2>
     </div>
     <p class="status" id="status" role="status" aria-atomic="true">
-      <b id="visible-count">{projects.length}</b><span id="status-label"> de {projects.length} proyectos · Todos</span>
+      <b id="visible-count">{projects.length}</b><span id="status-label">{t.status(projects.length, sectors.todos[lang].name)}</span>
     </p>
   </div>
   <div id="list">
-    {projects.map((project, index) => <ProjectCard {project} number={index + 1} />)}
+    {projects.map((project, index) => <ProjectCard {lang} {project} number={index + 1} />)}
     <p class="empty" id="empty-projects" hidden>
-      Todavía no hay proyectos en este sector. <button type="button" id="reset-sector">Ver todos</button>
+      {t.empty} <button type="button" id="reset-sector">{t.reset}</button>
     </p>
   </div>
 </section>

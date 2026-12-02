@@ -1,17 +1,20 @@
 ---
-import type { CollectionEntry } from 'astro:content';
 import { sectorIds, sectors } from '../data/sectors';
+import type { Project } from '../i18n/projects';
+import { ui, type Lang } from '../i18n/ui';
 
 interface Props {
-  projects: CollectionEntry<'projects'>['data'][];
+  lang: Lang;
+  projects: Project[];
 }
 
-const { projects } = Astro.props;
+const { lang, projects } = Astro.props;
+const t = ui[lang].rail;
 ---
 <aside class="rail" aria-labelledby="rail-title">
-  <h2 id="rail-title" class="mono">Filtrar por sector</h2>
+  <h2 id="rail-title" class="mono">{t.title}</h2>
   {sectorIds.map((id) => {
-    const { name, sub } = sectors[id];
+    const { name, sub } = sectors[id][lang];
     const count = id === 'todos'
       ? projects.length
       : projects.filter((project) => project.sectors.includes(id)).length;
@@ -24,7 +27,7 @@ const { projects } = Astro.props;
     );
   })}
   <a class="jump" href="#proyectos">
-    <span id="jump-label">Ver {projects.length} proyectos</span><span aria-hidden="true">↓</span>
+    <span id="jump-label">{t.jump(projects.length)}</span><span aria-hidden="true">↓</span>
   </a>
 </aside>
 <script>

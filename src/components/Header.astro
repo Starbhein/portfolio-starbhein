@@ -1,21 +1,49 @@
 ---
 import logo from '../assets/logo.svg?raw';
+import { homePath, languages, ui, type Lang } from '../i18n/ui';
 
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { header } = ui[lang];
 const mark = logo.match(/<path d="([^"]+)"/)?.[1];
-const links = [
-  ['manifiesto', 'Manifiesto'],
-  ['proyectos', 'Proyectos'],
-  ['contacto', 'Contacto'],
-];
+const links = Object.entries(header.links);
 ---
 <header class="top">
-  <a href="#" class="brand-logo" aria-label="Starbhein, inicio">
+  <a href="#" class="brand-logo" aria-label={header.home}>
     <svg class="logo-mark" viewBox="200 215 420 330" width="34" height="27" aria-hidden="true">
       <path d={mark} fill="currentColor" />
     </svg>
   </a>
   <span class="mono tag-center" lang="en">Backend engineering<br />Under pressure</span>
-  <nav aria-label="Principal">
-    {links.map(([id, text]) => <a href={`#${id}`}>{text}</a>)}
-  </nav>
+  <div class="top-end">
+    <nav aria-label={header.nav}>
+      {links.map(([id, text]) => <a href={`#${id}`}>{text}</a>)}
+    </nav>
+    <ul class="lang-switch" aria-label={header.langSwitch}>
+      {languages.map((code) => (
+        <li>
+          <a
+            href={homePath[code]}
+            hreflang={code}
+            lang={code}
+            data-lang={code}
+            aria-current={code === lang ? 'true' : undefined}
+          >{code.toUpperCase()}</a>
+        </li>
+      ))}
+    </ul>
+  </div>
 </header>
+<script>
+  // Remember the explicit choice and keep the current section when switching.
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('.lang-switch a[data-lang]')) {
+    link.addEventListener('click', () => {
+      try {
+        localStorage.setItem('lang', link.dataset.lang!);
+      } catch {}
+      link.hash = location.hash;
+    });
+  }
+</script>
