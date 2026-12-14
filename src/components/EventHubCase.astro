@@ -28,8 +28,8 @@ const { eventhub } = ui[lang];
   <h4 id="metrics-title">{eventhub.metricsTitle}</h4>
   <p>{eventhub.metricsIntro}</p>
   <ul class="measurements">
-    {eventhub.measurements.map(([name, method]) => (
-      <li><strong>{name}</strong><span class="mono pending">{eventhub.pending}</span><small>{method}</small></li>
+    {eventhub.measurements.map(([name, value, detail]) => (
+      <li><strong>{name}</strong><span class="value">{value}</span><small>{detail}</small></li>
     ))}
   </ul>
   <ul class="facts" aria-label={eventhub.factsLabel}>
