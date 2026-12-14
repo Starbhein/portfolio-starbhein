@@ -96,7 +96,8 @@
   .measurements li,.facts li{padding:12px;border:1px solid var(--line-2);line-height:1.4}
   .measurements li{display:grid;align-content:start;gap:8px}
   .measurements small{color:var(--muted);font-size:13px}
-  .pending{width:fit-content;color:#e9cb89;border:1px dashed #9e875c;padding:3px 6px}
+  .measurements{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .measurements .value{color:#e9cb89;font-size:22px;font-weight:600}
   .facts{margin-top:8px}
   .facts strong{display:block;color:var(--ink);font-size:22px}
   .highlight{font-size:19px;font-weight:700}
